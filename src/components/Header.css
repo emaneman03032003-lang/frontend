@@ -1,0 +1,404 @@
+/* ============================================
+   PREMIUM ANIMATED HEADER
+   ============================================ */
+
+.header {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  margin: 10px;
+
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-radius: 18px;
+  padding: 15px 30px;
+
+  border: 2px solid transparent;
+
+  background-image:
+  linear-gradient(#0a0a0a,#0a0a0a),
+  linear-gradient(120deg,#d4af37,#f0e68c,#d4af37,#c9a227);
+
+  background-origin: border-box;
+  background-clip: padding-box,border-box;
+
+  animation: borderMove 6s linear infinite;
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.8),
+  0 0 30px rgba(212,175,55,0.2);
+
+  transition: all 0.4s ease;
+}
+
+@keyframes borderMove{
+  0%{background-position:0%}
+  100%{background-position:400%}
+}
+
+/* floating header animation */
+
+.header:hover{
+  transform: translateY(-3px);
+  box-shadow:
+  0 20px 60px rgba(0,0,0,0.9),
+  0 0 40px rgba(212,175,55,0.3);
+}
+
+
+/* ============================================
+   HEADER CONTAINER
+   ============================================ */
+
+.header-container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+
+
+/* ============================================
+   LOGO
+   ============================================ */
+
+.logo a{
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+}
+
+.logo-text{
+
+  font-size:1.6rem;
+  font-weight:700;
+  letter-spacing:2px;
+
+  background:linear-gradient(
+  120deg,
+  #d4af37,
+  #fff5c2,
+  #d4af37
+  );
+
+  background-size:200%;
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  animation:logoShine 4s linear infinite;
+}
+
+@keyframes logoShine{
+
+  0%{background-position:0%}
+  100%{background-position:200%}
+
+}
+
+.logo a:hover .logo-text{
+  transform:scale(1.05);
+  filter:brightness(1.2);
+}
+
+
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+.nav{
+  display:flex;
+  gap:35px;
+}
+
+.nav a{
+
+  position:relative;
+  text-decoration:none;
+  color:white;
+  font-weight:500;
+
+  transition:all .3s ease;
+
+}
+
+/* animated underline */
+
+.nav a::after{
+
+  content:'';
+  position:absolute;
+  left:0;
+  bottom:-4px;
+
+  width:0;
+  height:2px;
+
+  background:linear-gradient(
+  90deg,
+  #d4af37,
+  #fff2a8
+  );
+
+  transition:0.4s ease;
+
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+.nav a:hover{
+
+  color:#d4af37;
+  transform:translateY(-2px);
+
+}
+
+
+
+/* ============================================
+   HEADER RIGHT
+   ============================================ */
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+
+
+/* ============================================
+   CART BUTTON
+   ============================================ */
+
+.cart-btn{
+
+  position:relative;
+
+  padding:10px 20px;
+
+  border-radius:8px;
+  border:2px solid #d4af37;
+
+  background:transparent;
+
+  color:#d4af37;
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:all .3s ease;
+
+  overflow:hidden;
+
+}
+
+/* glowing animation */
+
+.cart-btn::before{
+
+  content:'';
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+  120deg,
+  transparent,
+  rgba(212,175,55,0.6),
+  transparent
+  );
+
+  transition:0.5s;
+
+}
+
+.cart-btn:hover::before{
+  left:100%;
+}
+
+.cart-btn:hover{
+
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(212,175,55,0.5);
+
+}
+
+
+
+/* ============================================
+   CART BADGE
+   ============================================ */
+
+.badge{
+
+  position:absolute;
+  top:-8px;
+  right:-8px;
+
+  width:22px;
+  height:22px;
+
+  border-radius:50%;
+
+  background:#ff4d4d;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:12px;
+  font-weight:bold;
+
+  color:white;
+
+  animation:badgePulse 2s infinite;
+
+}
+
+@keyframes badgePulse{
+
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+
+}
+
+
+
+/* ============================================
+   HAMBURGER
+   ============================================ */
+
+.hamburger{
+
+  display:none;
+  flex-direction:column;
+  gap:5px;
+
+  background:none;
+  border:none;
+
+  cursor:pointer;
+
+}
+
+.hamburger span{
+
+  width:26px;
+  height:2px;
+
+  background:#d4af37;
+
+  transition:0.4s;
+
+}
+
+.hamburger:hover span{
+  background:white;
+}
+
+
+
+/* ============================================
+   MOBILE NAV
+   ============================================ */
+
+.mobile-nav{
+
+  display:none;
+  flex-direction:column;
+
+  background:#111;
+
+  border-top:1px solid #333;
+
+  animation:mobileMenu .4s ease;
+
+}
+
+@keyframes mobileMenu{
+
+  0%{
+    opacity:0;
+    transform:translateY(-20px)
+  }
+
+  100%{
+    opacity:1;
+    transform:translateY(0)
+  }
+
+}
+
+.mobile-nav a{
+
+  padding:14px 20px;
+
+  border-bottom:1px solid #333;
+
+  text-decoration:none;
+
+  color:white;
+
+  transition:0.3s;
+
+}
+
+.mobile-nav a:hover{
+
+  background:rgba(212,175,55,0.1);
+  color:#d4af37;
+
+}
+
+.mobile-cart{
+  font-weight:600;
+}
+
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media(max-width:768px){
+
+  .desktop-nav{
+    display:none;
+  }
+
+  .hamburger{
+    display:flex;
+  }
+
+  .mobile-nav{
+    display:flex;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .logo-text{
+    font-size:1.1rem;
+  }
+
+  .cart-btn{
+    padding:7px 12px;
+    font-size:0.8rem;
+  }
+
+}
